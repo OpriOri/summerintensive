@@ -1,0 +1,12 @@
+.summerLanding {
+  --purple: #6544e8;
+  --purple-dark: #4b2fc5;
+  --ink: #111421;
+  --muted: #525b72;
+  --line: rgba(20, 27, 48, 0.1);
+  --card: rgba(255, 255, 255, 0.88);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(119, 91, 255, 0.08), transparent 24rem),
+    linear-gradient(180deg, #fbfcff 0%, #f4f6fb 66%, #eef2f8 100%);
+}
