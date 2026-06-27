@@ -1,6 +1,7 @@
 import { ArrowRight, GraduationCap, Rocket, ShieldCheck, Sparkles, Users } from "lucide-react";
-import heroImage from "../../../assets/herobg.webp";
-import "./SummerHero.css";
+import heroImage from "../../assets/herobg.webp";
+import { contactLinks } from "../../data/contact";
+import "./Hero.css";
 
 const heroStats = [
   { icon: Sparkles, label: "Готовый проект домой" },
@@ -31,21 +32,20 @@ function SummerHeader() {
       </nav>
 
       <div className="headerContact">
-        <a className="phoneLink" href="tel:+79039755050">+7 (903) 975-50-50</a>
-        <a className="waLink" href="https://wa.me/79039755050">Связаться в WhatsApp</a>
+        <a className="phoneLink" href={`tel:${contactLinks.phone}`}>{contactLinks.phoneLabel}</a>
+        <a className="messengerLink" href={contactLinks.max}>Связаться в Max</a>
       </div>
     </header>
   );
 }
 
-export function SummerHero() {
+export function Hero() {
   return (
     <section className="heroSection" id="top">
       <SummerHeader />
 
       <div className="heroContent">
         <div className="heroCopy">
-          <span className="seasonPill">ЛЕТО 2026</span>
           <h1>
             Лето, после которого ребёнок скажет:
             <span>«Я сам это сделал»</span>
