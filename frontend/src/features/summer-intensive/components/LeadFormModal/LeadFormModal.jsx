@@ -32,7 +32,7 @@ async function sendLeadRequest(payload) {
   return Promise.resolve({ ok: true, payload });
 }
 
-export function LeadFormModal({ isOpen, onClose, program }) {
+export function LeadFormModal({ hideProgramTitle = false, isOpen, onClose, program, selection = null }) {
   const dialogRef = useRef(null);
   const [formState, setFormState] = useState(initialFormState);
   const [status, setStatus] = useState("idle");
@@ -42,7 +42,7 @@ export function LeadFormModal({ isOpen, onClose, program }) {
       return [];
     }
 
-    return program.locations.map((location) => `${location.city}, ${location.dates}`);
+    return program.locations.map((location) => location.label || `${location.city}, ${location.dates}`);
   }, [program]);
 
   useEffect(() => {
@@ -57,6 +57,7 @@ export function LeadFormModal({ isOpen, onClose, program }) {
       JSON.stringify({
         id: program.id,
         title: program.title,
+        selection,
         selectedAt: new Date().toISOString(),
       }),
     );
@@ -71,7 +72,7 @@ export function LeadFormModal({ isOpen, onClose, program }) {
     window.requestAnimationFrame(() => {
       dialogRef.current?.focus();
     });
-  }, [availableLocations, isOpen, program]);
+  }, [availableLocations, isOpen, program, selection]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -107,6 +108,7 @@ export function LeadFormModal({ isOpen, onClose, program }) {
       JSON.stringify({
         formState: nextState,
         programId: program.id,
+        selection,
         updatedAt: new Date().toISOString(),
       }),
     );
@@ -128,6 +130,7 @@ export function LeadFormModal({ isOpen, onClose, program }) {
         id: program.id,
         title: program.title,
         preferredLocation: formState.preferredLocation,
+        selection,
       },
       comment: formState.comment.trim(),
       source: "summer-intensive-landing",
@@ -157,16 +160,24 @@ export function LeadFormModal({ isOpen, onClose, program }) {
           <X size={22} />
         </button>
 
-        <div className="leadModalHeader">
+        <div className={`leadModalHeader ${hideProgramTitle ? "leadModalHeaderSingleTitle" : ""}`}>
           <span className="leadModalIcon">
             {status === "success" ? <CheckCircle2 size={28} /> : <UserRound size={28} />}
           </span>
           <div>
-            <span className="leadModalProgram">{program.title}</span>
+            {!hideProgramTitle && <span className="leadModalProgram">{program.title}</span>}
             <h3 id="leadModalTitle">Оставить заявку</h3>
             <p>Оставьте контакты родителя, и мы поможем выбрать удобную группу.</p>
           </div>
         </div>
+
+        {selection?.lessonTitles?.length > 0 && (
+          <div className="leadModalSelection" aria-label="Выбранный формат занятий">
+            <strong>{selection.bookingMode === "week" ? "Занятия на неделю" : "Выбранные занятия"}</strong>
+            <span>{selection.lessonTitles.join(", ")}</span>
+            {selection.price && <b>{new Intl.NumberFormat("ru-RU").format(selection.price)} ₽</b>}
+          </div>
+        )}
 
         {status === "success" ? (
           <div className="leadSuccess">
@@ -222,7 +233,7 @@ export function LeadFormModal({ isOpen, onClose, program }) {
               </label>
 
               <label>
-                <span>Город и даты</span>
+                <span>{program.locationFieldLabel || "Город и даты"}</span>
                 <select name="preferredLocation" onChange={handleChange} value={formState.preferredLocation}>
                   {availableLocations.map((location) => (
                     <option key={location} value={location}>
