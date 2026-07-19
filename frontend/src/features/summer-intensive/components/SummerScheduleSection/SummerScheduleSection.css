@@ -1,0 +1,674 @@
+.summerScheduleSection {
+  padding: 72px clamp(16px, 4.6vw, 54px) 82px;
+  background: rgba(248, 250, 255, 0.76);
+}
+
+.summerScheduleShell {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.summerScheduleHeader {
+  display: grid;
+  gap: 22px;
+}
+
+.summerScheduleTitleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.summerScheduleEyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.summerScheduleTitleRow h2 {
+  max-width: 720px;
+  margin: 0;
+  color: #080d2d;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.summerScheduleJoinBadge {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  color: #087a3a;
+  background: #eaf9ef;
+  border: 1px solid rgba(23, 173, 80, 0.2);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.summerScheduleAddress {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid rgba(207, 213, 232, 0.9);
+  border-left: 4px solid var(--purple);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(42, 51, 86, 0.07);
+}
+
+.summerScheduleAddressIcon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  color: var(--purple);
+  background: #f0edff;
+  border-radius: 8px;
+}
+
+.summerScheduleAddress > div {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.summerScheduleAddress strong {
+  color: #0c1433;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.summerScheduleAddress span:not(.summerScheduleAddressIcon) {
+  color: #4c5671;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.summerScheduleAddress a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  color: var(--purple-dark);
+  background: #f2efff;
+  border: 1px solid rgba(101, 68, 232, 0.14);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 850;
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.summerScheduleAddress a:hover,
+.summerScheduleAddress a:focus-visible {
+  background: #e8e2ff;
+  transform: translateY(-1px);
+}
+
+.summerScheduleIntro {
+  max-width: 890px;
+  margin: 0;
+  color: #45506b;
+  font-size: 17px;
+  line-height: 1.58;
+}
+
+.summerScheduleLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(340px, 0.78fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.summerScheduleLessons {
+  display: grid;
+  gap: 14px;
+}
+
+.scheduleLessonCard {
+  --lesson-accent: #5b3fd6;
+  --lesson-soft: rgba(91, 63, 214, 0.14);
+  position: relative;
+  display: grid;
+  min-height: 146px;
+  overflow: hidden;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 22px 20px 0;
+  color: #10172f;
+  text-align: left;
+  background: #edf1f5;
+  border: 1px solid #bdc7d6;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(35, 45, 76, 0.08);
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    border-color 170ms ease,
+    box-shadow 170ms ease,
+    transform 170ms ease;
+}
+
+.scheduleLessonCard-blue {
+  --lesson-accent: #1769c7;
+  --lesson-soft: rgba(23, 105, 199, 0.14);
+}
+
+.scheduleLessonCard-green {
+  --lesson-accent: #087a3f;
+  --lesson-soft: rgba(8, 122, 63, 0.14);
+}
+
+.scheduleLessonCard:hover,
+.scheduleLessonCard:focus-visible {
+  border-color: var(--lesson-accent);
+  box-shadow: 0 16px 34px rgba(27, 38, 72, 0.15);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.scheduleLessonCard:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--lesson-accent),
+    0 16px 34px rgba(27, 38, 72, 0.15);
+}
+
+.scheduleLessonCard.isSelected {
+  border-color: var(--lesson-accent);
+  box-shadow:
+    inset 0 0 0 1px var(--lesson-accent),
+    0 18px 38px rgba(24, 34, 65, 0.2);
+}
+
+.scheduleLessonBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 170ms ease;
+}
+
+.scheduleLessonCard.isSelected .scheduleLessonBackground {
+  opacity: 0.96;
+}
+
+.scheduleLessonTime {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  margin: -20px 0;
+  padding: 18px;
+  color: #fff;
+  background: var(--lesson-accent);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(6, 12, 30, 0.22);
+}
+
+.scheduleLessonCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.scheduleLessonCopy strong {
+  color: #080f2e;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.scheduleLessonCopy > span {
+  max-width: 490px;
+  color: #303b55;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.scheduleLessonAction {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-width: 108px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  color: var(--lesson-accent);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--lesson-accent);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.scheduleLessonCard.isSelected .scheduleLessonAction {
+  color: #fff;
+  background: var(--lesson-accent);
+  border-color: var(--lesson-accent);
+}
+
+.schedulePricing {
+  position: sticky;
+  top: 22px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid rgba(207, 213, 232, 0.92);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(42, 51, 86, 0.09);
+}
+
+.schedulePricingHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.schedulePricingHeading > div > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #66708a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.schedulePricingHeading h3 {
+  margin: 0;
+  color: #0a1230;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.schedulePricingHeading > strong {
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  color: #087a3a;
+  background: #eaf9ef;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.schedulePriceTable {
+  overflow: hidden;
+  border: 1px solid rgba(216, 221, 237, 0.9);
+  border-radius: 8px;
+}
+
+.schedulePriceHeader,
+.schedulePriceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(68px, 0.78fr) minmax(76px, 0.82fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.schedulePriceHeader {
+  padding: 9px 11px;
+  color: #66708a;
+  background: #f5f7fb;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.schedulePriceRow {
+  min-height: 57px;
+  padding: 10px 11px;
+  color: #3f4963;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid rgba(222, 226, 239, 0.82);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  transition: background 160ms ease;
+}
+
+.schedulePriceRow > span:first-child {
+  color: #17203b;
+  font-weight: 800;
+}
+
+.schedulePriceRow s {
+  color: #81899d;
+  text-decoration-thickness: 1px;
+}
+
+.schedulePriceRow > strong:last-child {
+  color: #0b1433;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.schedulePriceRow.isActive {
+  background: #f0edff;
+  box-shadow: inset 3px 0 0 var(--purple);
+}
+
+.scheduleWeekRow {
+  width: 100%;
+  cursor: pointer;
+}
+
+.scheduleWeekRow:hover,
+.scheduleWeekRow:focus-visible {
+  background: #f5f2ff;
+  outline: none;
+}
+
+.scheduleWeekRow:focus-visible {
+  box-shadow: inset 0 0 0 3px rgba(101, 68, 232, 0.22);
+}
+
+.scheduleWeekRow > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.scheduleSubmitButton {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  color: #fff;
+  background: var(--purple);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 14px 28px rgba(101, 68, 232, 0.22);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.scheduleSubmitButton:hover,
+.scheduleSubmitButton:focus-visible {
+  background: var(--purple-dark);
+  transform: translateY(-1px);
+}
+
+.scheduleWeekHint {
+  margin: 10px 0 0;
+  color: #737b91;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.summerScheduleFacts {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  color: #26324f;
+  background: rgba(237, 240, 249, 0.8);
+  border-top: 1px solid rgba(207, 213, 232, 0.8);
+  border-bottom: 1px solid rgba(207, 213, 232, 0.8);
+}
+
+.summerScheduleFacts > svg {
+  color: var(--purple);
+}
+
+.summerScheduleFacts ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summerScheduleFacts li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.summerScheduleFacts li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--purple);
+  border-radius: 50%;
+}
+
+@media (max-width: 1040px) {
+  .summerScheduleTitleRow {
+    align-items: flex-start;
+  }
+
+  .summerScheduleLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .schedulePricing {
+    position: static;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .summerScheduleSection {
+    padding: 54px 14px 62px;
+  }
+
+  .summerScheduleTitleRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .summerScheduleTitleRow h2 {
+    font-size: 36px;
+  }
+
+  .summerScheduleAddress {
+    grid-template-columns: 48px 1fr;
+  }
+
+  .summerScheduleAddress > div {
+    display: grid;
+    gap: 3px;
+  }
+
+  .summerScheduleAddress a {
+    grid-column: 1 / -1;
+  }
+
+  .summerScheduleIntro {
+    font-size: 16px;
+  }
+
+  .scheduleLessonCard {
+    min-height: 184px;
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    gap: 11px 14px;
+    padding: 20px;
+  }
+
+  .scheduleLessonTime {
+    grid-column: 1;
+    align-self: auto;
+    justify-self: start;
+    min-height: 38px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+
+  .scheduleLessonCopy {
+    grid-column: 1 / -1;
+  }
+
+  .scheduleLessonCopy strong {
+    font-size: 21px;
+  }
+
+  .scheduleLessonCopy > span {
+    max-width: 78%;
+  }
+
+  .scheduleLessonAction {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 100px;
+  }
+
+  .summerScheduleFacts {
+    align-items: start;
+  }
+
+  .summerScheduleFacts ul {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}
+
+@media (max-width: 560px) {
+  .scheduleLessonCard {
+    min-height: 250px;
+    align-content: start;
+    padding-top: 82px;
+  }
+
+  .scheduleLessonBackground {
+    height: auto;
+    object-fit: contain;
+    opacity: 0.9;
+  }
+
+  .scheduleLessonCard.isSelected .scheduleLessonBackground {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .summerScheduleTitleRow h2 {
+    font-size: 32px;
+  }
+
+  .summerScheduleJoinBadge {
+    width: 100%;
+  }
+
+  .summerScheduleAddress {
+    padding: 14px;
+  }
+
+  .summerScheduleAddressIcon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .scheduleLessonCopy > span {
+    max-width: 100%;
+  }
+
+  .scheduleLessonAction {
+    min-width: 96px;
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .schedulePricing {
+    padding: 16px;
+  }
+
+  .schedulePricingHeading {
+    flex-direction: column;
+  }
+
+  .schedulePriceHeader,
+  .schedulePriceRow {
+    grid-template-columns: minmax(0, 1.15fr) minmax(60px, 0.72fr) minmax(72px, 0.8fr);
+    gap: 5px;
+  }
+
+  .schedulePriceHeader,
+  .schedulePriceRow {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .schedulePriceHeader {
+    font-size: 9px;
+  }
+
+  .schedulePriceRow {
+    font-size: 11px;
+  }
+
+  .schedulePriceRow > strong:last-child {
+    font-size: 12px;
+  }
+
+  .summerScheduleFacts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summerScheduleAddress a,
+  .scheduleLessonCard,
+  .scheduleLessonBackground,
+  .schedulePriceRow,
+  .scheduleSubmitButton {
+    transition: none;
+  }
+}

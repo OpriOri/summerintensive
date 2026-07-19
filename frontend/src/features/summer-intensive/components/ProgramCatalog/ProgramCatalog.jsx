@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   Bot,
   Box,
@@ -13,6 +12,7 @@ import {
   MapPin,
   Sparkles,
   WalletCards,
+  X,
 } from "lucide-react";
 import { LeadFormModal } from "../LeadFormModal/LeadFormModal";
 import { featuredPrograms, otherDirections } from "../../data/programs";
@@ -25,128 +25,144 @@ const directionIcons = {
   luggage: Luggage,
 };
 
-function ProgramBackFace({ isFlipped, onBack, onOpenLeadForm, program }) {
-  const resultItems = program.details.find((group) => group.id === "result")?.items || [];
+const detailIcons = {
+  result: Gift,
+  skills: Sparkles,
+  format: CalendarDays,
+};
 
+function ProgramDetailsPanel({ onClose, onOpenLeadForm, program }) {
   return (
-    <div className="programCardBack" aria-hidden={!isFlipped}>
-      <div className="programBackHeader">
-        <button className="programBackButton" disabled={!isFlipped} type="button" onClick={onBack}>
-          <ArrowLeft size={19} />
-          Назад
+    <section
+      aria-labelledby={`programDetailsTitle-${program.id}`}
+      className={`programDetailsPanel programDetailsPanel-${program.accent}`}
+      id={`program-details-${program.id}`}
+    >
+      <header className="programDetailsHeader">
+        <div>
+          <span className="programBadge">{program.badge}</span>
+          <h3 id={`programDetailsTitle-${program.id}`}>{program.title}</h3>
+          <div className="programDetailsMeta" aria-label="Возраст и длительность">
+            <span>{program.age}</span>
+            <span>{program.duration}</span>
+          </div>
+          <p>{program.description}</p>
+        </div>
+
+        <button className="programDetailsClose" type="button" aria-label="Свернуть подробности" onClick={onClose}>
+          <X aria-hidden="true" size={22} />
         </button>
-        <span className="programBadge">{program.badge}</span>
-      </div>
+      </header>
 
-      <div className="programBackIntro">
-        <h3>{program.title}</h3>
-        <p>{program.description}</p>
-      </div>
+      <div className="programDetailsLayout">
+        <div className="programDetailsGroups">
+          {program.details.map((group, index) => {
+            const Icon = detailIcons[group.id] || CheckCircle2;
 
-      <div className="programBackGrid">
-        <div className="programBackBlock programBackResult">
-          <div className="programBackTitle">
-            <Gift size={20} />
-            <strong>Что ребёнок заберёт домой</strong>
-          </div>
-          <ul>
-            {resultItems.slice(0, 3).map((item) => (
-              <li key={item}>
-                <CheckCircle2 size={16} />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="programBackBlock">
-          <div className="programBackTitle">
-            <CalendarDays size={20} />
-            <strong>Когда и где</strong>
-          </div>
-          <div className="programBackLocations">
-            {program.locations.map((location) => (
-              <div className="programBackLocation" key={`${location.city}-${location.dates}`}>
-                <MapPin size={17} />
-                <div>
-                  <strong>{location.city}</strong>
-                  <span>{location.dates} · {location.time}</span>
+            return (
+              <section className="programDetailsGroup" key={group.id}>
+                <div className="programDetailsGroupHeading">
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <Icon aria-hidden="true" size={21} />
+                  <h4>{group.title}</h4>
                 </div>
-              </div>
-            ))}
-          </div>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 aria-hidden="true" size={17} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
         </div>
 
-        <div className="programBackBlock programBackPrices">
-          <div className="programBackTitle">
-            <WalletCards size={20} />
-            <strong>Стоимость</strong>
+        <aside className="programDetailsBooking" aria-label="Расписание и стоимость">
+          <div className="programDetailsBookingSection">
+            <div className="programDetailsBookingTitle">
+              <CalendarDays aria-hidden="true" size={21} />
+              <h4>Где и когда</h4>
+            </div>
+
+            <div className="programDetailsLocations">
+              {program.locations.map((location) => (
+                <div className="programDetailsLocation" key={`${location.city}-${location.dates}`}>
+                  <MapPin aria-hidden="true" size={18} />
+                  <div>
+                    <strong>{location.city}</strong>
+                    <span>{location.address}</span>
+                    <span>{location.dates} · {location.time}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className={`programBackPriceGrid priceCount-${program.prices.length}`}>
-            {program.prices.map((price) => (
-              <div className="programBackPrice" key={price.label}>
-                <span>{price.label}</span>
-                <strong>{price.value}</strong>
-              </div>
-            ))}
+
+          <div className="programDetailsBookingSection">
+            <div className="programDetailsBookingTitle">
+              <WalletCards aria-hidden="true" size={21} />
+              <h4>Стоимость</h4>
+            </div>
+
+            <div className={`programDetailsPrices priceCount-${program.prices.length}`}>
+              {program.prices.map((price) => (
+                <div className="programDetailsPrice" key={price.label}>
+                  <span>{price.label}</span>
+                  <strong>{price.value}</strong>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+
+          <button className="programCta programDetailsCta" type="button" onClick={onOpenLeadForm}>
+            Оставить заявку
+            <ArrowRight aria-hidden="true" size={20} />
+          </button>
+        </aside>
       </div>
-
-      <button className="programCta programBackCta" disabled={!isFlipped} type="button" onClick={onOpenLeadForm}>
-        Оставить заявку
-        <ArrowRight size={20} />
-      </button>
-    </div>
+    </section>
   );
 }
 
-function FeaturedProgramCard({ isFlipped, onFlip, onOpenLeadForm, onReset, program }) {
+function FeaturedProgramCard({ isActive, onToggleDetails, program }) {
   return (
-    <article className={`featuredProgramCard featuredProgramCard-${program.accent} ${isFlipped ? "isFlipped" : ""}`}>
-      <div className="featuredProgramCardInner">
-        <div className="programCardFront" aria-hidden={isFlipped}>
-          <div className="featuredProgramCopy">
-            <span className="programBadge">{program.badge}</span>
-            <h3>{program.title}</h3>
+    <article className={`featuredProgramCard featuredProgramCard-${program.accent} ${isActive ? "isActive" : ""}`}>
+      <div className="programCardFront">
+        <div className="featuredProgramCopy">
+          <span className="programBadge">{program.badge}</span>
+          <h3>{program.title}</h3>
 
-            <div className="programMeta" aria-label="Возраст и длительность">
-              <span>{program.age}</span>
-              <span>{program.duration}</span>
-            </div>
-
-            <ul className="programBullets">
-              {program.bullets.map((bullet) => (
-                <li key={bullet}>
-                  <CheckCircle2 size={17} />
-                  {bullet}
-                </li>
-              ))}
-            </ul>
-
-            <button
-              aria-expanded={isFlipped}
-              className="programCta"
-              disabled={isFlipped}
-              type="button"
-              onClick={onFlip}
-            >
-              {program.cta}
-              <ArrowRight size={20} />
-            </button>
+          <div className="programMeta" aria-label="Возраст и длительность">
+            <span>{program.age}</span>
+            <span>{program.duration}</span>
           </div>
 
-          <div className="featuredProgramVisual" aria-hidden="true">
-            <img src={program.image} alt="" />
-          </div>
+          <ul className="programBullets">
+            {program.bullets.map((bullet) => (
+              <li key={bullet}>
+                <CheckCircle2 size={17} />
+                {bullet}
+              </li>
+            ))}
+          </ul>
+
+          <button
+            aria-controls={`program-details-${program.id}`}
+            aria-expanded={isActive}
+            className="programCta"
+            type="button"
+            onClick={onToggleDetails}
+          >
+            {isActive ? "Свернуть" : program.cta}
+            <ArrowRight aria-hidden="true" size={20} />
+          </button>
         </div>
 
-        <ProgramBackFace
-          isFlipped={isFlipped}
-          onBack={onReset}
-          onOpenLeadForm={onOpenLeadForm}
-          program={program}
-        />
+        <div className="featuredProgramVisual" aria-hidden="true">
+          <img src={program.image} alt="" />
+        </div>
       </div>
     </article>
   );
@@ -169,7 +185,9 @@ function OtherDirectionCard({ direction }) {
   );
 }
 
-function ProgramSelectorSection({ flippedProgramId, onFlip, onOpenLeadForm, onReset }) {
+function ProgramSelectorSection({ activeProgramId, onOpenLeadForm, onToggleDetails }) {
+  const activeProgram = featuredPrograms.find((program) => program.id === activeProgramId) || null;
+
   return (
     <>
       <div className="sectionHeading">
@@ -187,21 +205,27 @@ function ProgramSelectorSection({ flippedProgramId, onFlip, onOpenLeadForm, onRe
       <div className="featuredProgramsGrid" aria-label="Основные интенсивы">
         {featuredPrograms.map((program) => (
           <FeaturedProgramCard
-            isFlipped={program.id === flippedProgramId}
+            isActive={program.id === activeProgramId}
             key={program.id}
-            onFlip={() => onFlip(program.id)}
-            onOpenLeadForm={() => onOpenLeadForm(program.id)}
-            onReset={onReset}
+            onToggleDetails={() => onToggleDetails(program.id)}
             program={program}
           />
         ))}
+
+        {activeProgram && (
+          <ProgramDetailsPanel
+            onClose={() => onToggleDetails(activeProgram.id)}
+            onOpenLeadForm={() => onOpenLeadForm(activeProgram.id)}
+            program={activeProgram}
+          />
+        )}
       </div>
     </>
   );
 }
 
 export function ProgramCatalog() {
-  const [flippedProgramId, setFlippedProgramId] = useState(null);
+  const [activeProgramId, setActiveProgramId] = useState(null);
   const [leadProgramId, setLeadProgramId] = useState(featuredPrograms[0].id);
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
   const leadProgram = featuredPrograms.find((program) => program.id === leadProgramId) || featuredPrograms[0];
@@ -211,14 +235,17 @@ export function ProgramCatalog() {
     setIsLeadFormOpen(true);
   }
 
+  function handleToggleDetails(programId) {
+    setActiveProgramId((currentProgramId) => (currentProgramId === programId ? null : programId));
+  }
+
   return (
     <section className="programsSection" id="programs">
       <div className="programsShell">
         <ProgramSelectorSection
-          flippedProgramId={flippedProgramId}
-          onFlip={setFlippedProgramId}
+          activeProgramId={activeProgramId}
           onOpenLeadForm={handleOpenLeadForm}
-          onReset={() => setFlippedProgramId(null)}
+          onToggleDetails={handleToggleDetails}
         />
 
         <div className="otherDirectionsSection">
